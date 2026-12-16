@@ -1,0 +1,80 @@
+/*
+  Each octopus layer fills the wave strip and is clipped at the strip's
+  bottom edge, so nothing hangs down into the About content below. The
+  top, left and right are left open so the head can rise into the hero.
+*/
+.octopus {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  clip-path: inset(-200vh -100vw 0 -100vw);
+
+  /* One rainbow unit: matches the .rainbow width rules in hero-section.scss. */
+  --octo-u: calc(min(95vw, var(--rainbow-max-width)) / 1158);
+
+  @media (max-width: 600px) {
+    --octo-u: calc(min(98vw, var(--rainbow-max-width-mobile)) / 1158);
+  }
+
+  /* Wave baselines in the 0 0 1440 180 wave viewBox (35, 70, 130),
+     scaled to the strip's real height. */
+  --wave-line-1: calc(var(--wave-strip-height) * 35 / 180);
+  --wave-line-2: calc(var(--wave-strip-height) * 70 / 180);
+  --wave-line-3: calc(var(--wave-strip-height) * 130 / 180);
+}
+
+.octopus__piece {
+  position: absolute;
+  display: block;
+  left: calc(50% + var(--x) * var(--octo-u));
+  top: calc(var(--wave-line) + var(--y) * var(--octo-u) + var(--dy, 0px));
+  width: calc(var(--w) * var(--octo-u));
+  height: auto;
+  user-select: none;
+}
+
+/*
+  Limb sway. Each limb rocks gently in time with the wave it rises out
+  of: the wave track moves one SVG width (10 wave cycles) per
+  --wave-speed-N, so one crest passes every --wave-speed-N / 10.
+  Rotation pivots where the limb meets the water; right-hand limbs
+  swing the mirror way. The body stays still.
+*/
+@keyframes octopusLimbSway {
+  0%,
+  100% {
+    transform: translateX(0) rotate(0deg);
+  }
+  25% {
+    transform: translateX(calc(var(--sway-x) * var(--sway-dir))) rotate(calc(var(--sway-angle) * var(--sway-dir)));
+  }
+  75% {
+    transform: translateX(calc(var(--sway-x) * var(--sway-dir) * -1)) rotate(calc(var(--sway-angle) * var(--sway-dir) * -1));
+  }
+}
+
+.octopus__piece {
+  --sway-dir: 1;
+  --sway-angle: 4deg;
+  --sway-x: calc(2 * var(--octo-u));
+  transform-origin: 50% 100%;
+  animation: octopusLimbSway var(--sway-period) ease-in-out infinite;
+}
+
+.octopus__piece--body {
+  animation: none;
+}
+
+.octopus--back { --sway-period: calc(var(--wave-speed-1) / 10); }
+.octopus--middle { --sway-period: calc(var(--wave-speed-2) / 10); }
+.octopus--front { --sway-period: calc(var(--wave-speed-3) / 10); }
+
+/* Side arms attach to the body, so they pivot from their inner end. */
+.octopus__piece--side-left { transform-origin: 85% 80%; --sway-angle: 3deg; }
+.octopus__piece--side-right { transform-origin: 15% 80%; --sway-angle: 3deg; }
+
+.octopus__piece--back-right,
+.octopus__piece--side-right,
+.octopus__piece--front-right {
+  --sway-dir: -1;
+}

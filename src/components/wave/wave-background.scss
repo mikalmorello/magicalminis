@@ -29,7 +29,7 @@
      the foam bands, and each higher wave reveals as a thin stripe.
      Per-layer scroll speeds give subtle parallax. */
   &--1 {
-    z-index: 1;
+    z-index: 2;
     --wave-speed: var(--wave-speed-1, 24s);
 
     .wave-bg__svg path {
@@ -38,7 +38,7 @@
   }
 
   &--2 {
-    z-index: 2;
+    z-index: 4;
     --wave-speed: var(--wave-speed-2, 32s);
 
     .wave-bg__svg path {
@@ -47,13 +47,23 @@
   }
 
   &--3 {
-    z-index: 3;
+    z-index: 6;
     --wave-speed: var(--wave-speed-3, 40s);
 
     .wave-bg__svg path {
       fill: var(--wave-3, #71c7d3);
     }
   }
+}
+
+/* Inlays slot in just behind their matching wave layer (z 2, 4, 6). */
+.wave-bg__inlay {
+  position: absolute;
+  inset: 0;
+
+  &--1 { z-index: 1; }
+  &--2 { z-index: 3; }
+  &--3 { z-index: 5; }
 }
 
 /* Track holds two side-by-side copies of the SVG. Translating it

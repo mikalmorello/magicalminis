@@ -1,3 +1,4 @@
+import { Fragment } from 'react'
 import './wave-background.scss'
 
 /*
@@ -50,11 +51,22 @@ function WaveLayer({ index, path }) {
   )
 }
 
-function WaveBackground() {
+/*
+  `inlays` are optional elements slotted between the wave layers:
+  inlays[0] sits behind wave 1, inlays[1] between waves 1 and 2, and
+  inlays[2] between waves 2 and 3. Used to tuck the octopus's limbs
+  in and out of the water.
+*/
+function WaveBackground({ inlays = [] }) {
   return (
     <div className="wave-bg" aria-hidden="true">
       {WAVE_PATHS.map((path, i) => (
-        <WaveLayer key={i} index={i + 1} path={path} />
+        <Fragment key={i}>
+          {inlays[i] && (
+            <div className={`wave-bg__inlay wave-bg__inlay--${i + 1}`}>{inlays[i]}</div>
+          )}
+          <WaveLayer index={i + 1} path={path} />
+        </Fragment>
       ))}
     </div>
   )

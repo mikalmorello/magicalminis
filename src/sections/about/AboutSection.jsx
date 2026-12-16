@@ -1,4 +1,5 @@
 import WaveBackground from '../../components/wave/WaveBackground'
+import { octopusInlays } from '../../components/octopus/Octopus'
 import TeamCard from '../../components/team/TeamCard'
 import Fish from '../../components/about/Fish'
 import alliePhoto from '../../assets/team/allie.png'
@@ -144,7 +145,7 @@ const FISH_STRAGGLERS = [
 function AboutSection() {
   return (
     <section className="about-section" id="about" aria-labelledby="about-heading">
-      <WaveBackground />
+      <WaveBackground inlays={octopusInlays} />
       <div className="about-section__fish-school" aria-hidden="true">
         <div className="about-section__fish-stage">
           {FISH_SCHOOLS.map((school) => (
