@@ -14,7 +14,7 @@
   clip-path: inset(-100vh 0 0 0);
   pointer-events: none;
 
-  --shark-w: clamp(380px, 42vw, 640px);
+  --shark-w: clamp(342px, 37.8vw, 576px);
   --wave-line: calc(var(--wave-strip-height) * 35 / 180);
   /* the artwork is 1476x667; its back sits ~172 units below the top and
      its eye ~216 units further down */
