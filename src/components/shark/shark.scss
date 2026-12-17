@@ -1,0 +1,106 @@
+/*
+  Timing lives in Shark.jsx: the first pass comes 5 minutes after the page
+  loads, then one every 5 minutes. Each pass adds `.is-swimming` for one
+  crossing; the rest of the time the shark waits off-screen to the right. It faces left, so it swims
+  right-to-left with no flipping. Only transforms are animated, so it
+  stays smooth.
+*/
+.shark-lane {
+  position: absolute;
+  inset: 0;
+  overflow-x: clip; /* keep the off-screen shark from adding a page scrollbar */
+  /* cut off anything below the wave strip (the shark is taller than the
+     strip on narrow screens); the top stays open so it can rise */
+  clip-path: inset(-100vh 0 0 0);
+  pointer-events: none;
+
+  --shark-w: clamp(380px, 42vw, 640px);
+  --wave-line: calc(var(--wave-strip-height) * 35 / 180);
+  /* the artwork is 1476x667; its back sits ~172 units below the top and
+     its eye ~216 units further down */
+  --shark-u: calc(var(--shark-w) / 1476);
+  --sink: 9px; /* how far the back sits below wave 1's baseline */
+  --rise: calc(var(--shark-u) * -62); /* small lift when it breaches */
+  --tilt: 17deg; /* nose-up angle (clockwise lifts the left-facing head) */
+}
+
+.shark {
+  position: absolute;
+  left: 100%; /* starts just off the right edge */
+  top: calc(var(--wave-line) + var(--sink) - var(--shark-u) * 172);
+  width: var(--shark-w);
+  will-change: transform;
+
+  &.is-swimming {
+    animation: sharkSwim var(--swim-duration, 36s) linear forwards;
+  }
+
+  /* hold still while it breaches, then pick up where it left off */
+  &.is-peeking {
+    animation-play-state: paused;
+  }
+}
+
+.shark__bob {
+  animation: sharkBob 3.6s ease-in-out infinite alternate;
+}
+
+.shark__sprite {
+  position: relative;
+  aspect-ratio: 1476 / 667;
+  transform-origin: 66% 62%; /* pivot near the middle so the head swings up */
+  transition: transform 850ms cubic-bezier(0.45, 0, 0.3, 1); /* settling back */
+
+  .is-peeking & {
+    transform: translateY(var(--rise)) rotate(var(--tilt));
+    transition-duration: 650ms; /* breaching */
+    transition-timing-function: cubic-bezier(0.2, 0.8, 0.3, 1);
+  }
+}
+
+.shark__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+}
+
+.shark__smile {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 300ms ease;
+  fill: none;
+  stroke: #1d4a36;
+  stroke-width: 7;
+  stroke-linecap: round;
+
+  .is-peeking & {
+    opacity: 1;
+  }
+}
+
+/* Click zones over the two fins that stay above the water. */
+.shark__hit {
+  position: absolute;
+  top: 0;
+  height: 28%;
+  cursor: pointer;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+
+  &--dorsal { left: 30%; width: 18%; }
+  &--tail { left: 81%; width: 19%; }
+}
+
+@keyframes sharkSwim {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(-100vw - 100%)); }
+}
+
+@keyframes sharkBob {
+  from { transform: translateY(-2px) rotate(-0.8deg); }
+  to { transform: translateY(2px) rotate(0.8deg); }
+}

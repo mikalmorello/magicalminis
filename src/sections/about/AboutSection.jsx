@@ -1,5 +1,6 @@
 import WaveBackground from '../../components/wave/WaveBackground'
 import { octopusInlays } from '../../components/octopus/Octopus'
+import Shark from '../../components/shark/Shark'
 import TeamCard from '../../components/team/TeamCard'
 import Fish from '../../components/about/Fish'
 import alliePhoto from '../../assets/team/allie.png'
@@ -58,6 +59,15 @@ const TEAM = [
       { shape: 'heart', color: '#f9c2cd', top: '52%', left: '10%', size: 28, rotate: '-45deg' },
     ],
   },
+]
+
+/* The shark swims in wave 1's slot, behind the octopus's back arms. */
+const waveInlays = [
+  <>
+    <Shark />
+    {octopusInlays[0]}
+  </>,
+  ...octopusInlays.slice(1),
 ]
 
 const ORANGE = 'pink-orange'
@@ -145,7 +155,7 @@ const FISH_STRAGGLERS = [
 function AboutSection() {
   return (
     <section className="about-section" id="about" aria-labelledby="about-heading">
-      <WaveBackground inlays={octopusInlays} />
+      <WaveBackground inlays={waveInlays} />
       <div className="about-section__fish-school" aria-hidden="true">
         <div className="about-section__fish-stage">
           {FISH_SCHOOLS.map((school) => (
