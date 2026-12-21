@@ -152,12 +152,79 @@ const FISH_STRAGGLERS = [
   { id: 'lower-right', palette: BLUE, size: 26, top: '68%', right: '16%' },
 ]
 
+/*
+  Fish interaction:
+    - Hovering a fish makes the other fish in its school scoot away from it;
+      they drift back when the pointer leaves. (On touch screens there is no
+      hover, so a tap pushes them briefly instead.)
+    - Clicking a fish flips it to face the other way. A lone fish just flips.
+  The push direction goes to the CSS as variables; the movement itself is a
+  CSS transition on `translate`.
+*/
+const PUSH_PX = 16
+const TOUCH_PUSH_MS = 900
+
+function fishOf(event) {
+  return event.target.closest?.('.about-section__fish') ?? null
+}
+
+function clearPush(school) {
+  school?.querySelectorAll('.about-section__fish.is-pushed').forEach((other) => {
+    other.classList.remove('is-pushed')
+  })
+}
+
+function pushOthers(fish) {
+  const school = fish.closest('.about-section__fish-group')
+  if (!school) return
+
+  const from = fish.getBoundingClientRect()
+  const fromX = from.left + from.width / 2
+  const fromY = from.top + from.height / 2
+
+  school.querySelectorAll('.about-section__fish').forEach((other) => {
+    if (other === fish) return
+    const box = other.getBoundingClientRect()
+    const dx = box.left + box.width / 2 - fromX
+    const dy = box.top + box.height / 2 - fromY
+    const len = Math.hypot(dx, dy) || 1
+    other.style.setProperty('--push-x', `${(dx / len) * PUSH_PX}px`)
+    other.style.setProperty('--push-y', `${(dy / len) * PUSH_PX}px`)
+    other.classList.add('is-pushed')
+  })
+}
+
+function hoverFish(event) {
+  const fish = fishOf(event)
+  if (!fish || fish === fishOf({ target: event.relatedTarget ?? document.body })) return
+  pushOthers(fish)
+  if (event.pointerType === 'touch') {
+    const school = fish.closest('.about-section__fish-group')
+    setTimeout(() => clearPush(school), TOUCH_PUSH_MS)
+  }
+}
+
+function leaveFish(event) {
+  const fish = fishOf(event)
+  if (!fish || fish === fishOf({ target: event.relatedTarget ?? document.body })) return
+  clearPush(fish.closest('.about-section__fish-group'))
+}
+
+function flipFish(event) {
+  fishOf(event)?.classList.toggle('is-flipped')
+}
+
 function AboutSection() {
   return (
     <section className="about-section" id="about" aria-labelledby="about-heading">
       <WaveBackground inlays={waveInlays} />
       <div className="about-section__fish-school" aria-hidden="true">
-        <div className="about-section__fish-stage">
+        <div
+          className="about-section__fish-stage"
+          onPointerOver={hoverFish}
+          onPointerOut={leaveFish}
+          onClick={flipFish}
+        >
           {FISH_SCHOOLS.map((school) => (
           <div
             key={school.id}
