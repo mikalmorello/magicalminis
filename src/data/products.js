@@ -1,4 +1,5 @@
 import productsData from './products.json'
+import { imageUrl } from '../lib/images'
 import placeholderImage from '../assets/products/placeholder.png'
 
 const imageModules = import.meta.glob('../assets/products/*.{png,webp}', {
@@ -23,7 +24,8 @@ export function getProducts() {
 
   return productsData.map((product) => ({
     ...product,
-    image: resolveImage(product.image),
+    // A hosted image key wins; otherwise fall back to the bundled local image.
+    image: imageUrl(product.imageKey, { width: 900 }) ?? resolveImage(product.image),
     isNew: newestIds.has(product.id),
   }))
 }

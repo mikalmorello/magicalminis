@@ -1,0 +1,19 @@
+[
+  {
+    "id": "sample-mini-easel",
+    "name": "mini easel",
+    "price": 3.99,
+    "variant": "light",
+    "alignment": "left",
+    "size": "default",
+    "designer": "allie",
+    "tags": ["craft", "display"],
+    "availability": "available",
+    "addedAt": "2026-12-21",
+    "imageKey": "products/mini-easel/front",
+    "images": [
+      { "id": "products/mini-easel/front", "alt": "Mini easel, front view", "width": 1200, "height": 1200 },
+      { "id": "products/mini-easel/side", "alt": "Mini easel, side view", "width": 1200, "height": 1200 }
+    ]
+  }
+]
