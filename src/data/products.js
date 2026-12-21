@@ -22,7 +22,12 @@ function computeNewestIds(products, count = 3) {
 export function getProducts() {
   const newestIds = computeNewestIds(productsData)
 
-  return productsData.map((product) => ({
+  // Newest first, so new items always lead the page.
+  const newestFirst = [...productsData].sort(
+    (a, b) => new Date(b.addedAt) - new Date(a.addedAt),
+  )
+
+  return newestFirst.map((product) => ({
     ...product,
     // A hosted image key wins; otherwise fall back to the bundled local image.
     image: imageUrl(product.imageKey, { width: 900 }) ?? resolveImage(product.image),

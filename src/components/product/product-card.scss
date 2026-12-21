@@ -30,8 +30,8 @@
   }
 
   @media (min-width: 768px) {
-    width: var(--product-card-width);
-    flex: 0 0 var(--product-card-width);
+    width: 100%;
+    flex: 0 0 auto;
     height: var(--product-card-height);
     min-height: var(--product-card-height);
   }
@@ -232,9 +232,11 @@
   &--wide {
     min-height: 180px;
 
+    @media (min-width: 1000px) {
+      grid-column: span 2;
+    }
+
     @media (min-width: 768px) {
-      width: var(--product-card-width-wide);
-      flex: 0 0 var(--product-card-width-wide);
       height: var(--product-card-height);
       min-height: var(--product-card-height);
     }
