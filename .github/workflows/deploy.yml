@@ -33,6 +33,10 @@ jobs:
       
       - name: Build
         run: npm run build
+        env:
+          VITE_IMAGE_PROVIDER: ${{ vars.VITE_IMAGE_PROVIDER }}
+          VITE_CLOUDINARY_CLOUD_NAME: ${{ vars.VITE_CLOUDINARY_CLOUD_NAME }}
+          VITE_IMAGE_BASE_URL: ${{ vars.VITE_IMAGE_BASE_URL }}
       
       - name: Setup Pages
         uses: actions/configure-pages@v4
