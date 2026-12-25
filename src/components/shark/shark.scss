@@ -7,11 +7,12 @@
 */
 .shark-lane {
   position: absolute;
-  inset: 0;
-  overflow-x: clip; /* keep the off-screen shark from adding a page scrollbar */
-  /* cut off anything below the wave strip (the shark is taller than the
-     strip on narrow screens); the top stays open so it can rise */
-  clip-path: inset(-100vh 0 0 0);
+  /* The lane starts above the wave strip so the shark can rise, and hides
+     whatever leaves it: off-screen to the sides, or below the strip (the
+     shark is taller than the strip on narrow screens). Don't swap this for
+     a clip-path with a negative inset: Safari still crops at the box edge. */
+  inset: calc(var(--wave-headroom) * -1) 0 0 0;
+  overflow: hidden;
   pointer-events: none;
 
   --shark-w: clamp(342px, 37.8vw, 576px);
@@ -27,7 +28,7 @@
 .shark {
   position: absolute;
   left: 100%; /* starts just off the right edge */
-  top: calc(var(--wave-line) + var(--sink) - var(--shark-u) * 172);
+  top: calc(var(--wave-headroom) + var(--wave-line) + var(--sink) - var(--shark-u) * 172);
   width: var(--shark-w);
   will-change: transform;
 

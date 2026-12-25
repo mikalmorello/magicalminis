@@ -1,13 +1,14 @@
 /*
   Each octopus layer fills the wave strip and is clipped at the strip's
   bottom edge, so nothing hangs down into the About content below. The
-  top, left and right are left open so the head can rise into the hero.
+  box starts above the strip so the head can rise into the hero (a
+  clip-path with a negative inset gets cropped at the strip in Safari).
 */
 .octopus {
   position: absolute;
-  inset: 0;
+  inset: calc(var(--wave-headroom) * -1) 0 0 0;
+  overflow: hidden;
   pointer-events: none;
-  clip-path: inset(-200vh -100vw 0 -100vw);
 
   /* One rainbow unit: matches the .rainbow width rules in hero-section.scss. */
   --octo-u: calc(min(95vw, var(--rainbow-max-width)) / 1158);
@@ -27,7 +28,7 @@
   position: absolute;
   display: block;
   left: calc(50% + var(--x) * var(--octo-u));
-  top: calc(var(--wave-line) + var(--y) * var(--octo-u) + var(--dy, 0px));
+  top: calc(var(--wave-headroom) + var(--wave-line) + var(--y) * var(--octo-u) + var(--dy, 0px));
   width: calc(var(--w) * var(--octo-u));
   height: auto;
   user-select: none;
