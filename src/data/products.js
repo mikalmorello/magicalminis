@@ -31,6 +31,8 @@ export function getProducts() {
     ...product,
     // A hosted image key wins; otherwise fall back to the bundled local image.
     image: imageUrl(product.imageKey, { width: 900 }) ?? resolveImage(product.image),
+    // Shown, and labeled as a sample, if the hosted image fails to load.
+    fallbackImage: resolveImage(product.image),
     isNew: newestIds.has(product.id),
   }))
 }

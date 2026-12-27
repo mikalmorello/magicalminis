@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import SquiggleLine from './SquiggleLine'
 import NewBadge from './NewBadge'
@@ -8,8 +9,9 @@ function formatPrice(price) {
   return { whole, cents }
 }
 
-function ProductCard({ id, name, price, image, variant, alignment, size, isNew }) {
+function ProductCard({ id, name, price, image, fallbackImage, variant, alignment, size, isNew }) {
   const { whole, cents } = formatPrice(price)
+  const [imageFailed, setImageFailed] = useState(false)
 
   const classNames = [
     'product-card',
@@ -40,8 +42,14 @@ function ProductCard({ id, name, price, image, variant, alignment, size, isNew }
       </div>
       <div className="product-card__media">
         {image && (
-          <img className="product-card__image" src={image} alt="" />
+          <img
+            className="product-card__image"
+            src={imageFailed ? fallbackImage : image}
+            alt=""
+            onError={() => image !== fallbackImage && setImageFailed(true)}
+          />
         )}
+        {imageFailed && <span className="product-card__sample">sample image</span>}
       </div>
     </Link>
   )
