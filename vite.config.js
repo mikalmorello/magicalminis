@@ -16,6 +16,8 @@ export default defineConfig({
         } catch (err) {
           // CNAME might not exist, that's okay
         }
+        // GitHub Pages serves 404.html for unknown paths, so direct links to /products/... open the app
+        copyFileSync(join('dist', 'index.html'), join('dist', '404.html'))
         // Create .nojekyll file to ensure GitHub Pages serves files correctly
         writeFileSync(join('dist', '.nojekyll'), '')
       }

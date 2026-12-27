@@ -24,6 +24,15 @@ function SiteHeader() {
     }
   }, [openPanel])
 
+  useEffect(() => {
+    if (!openPanel) return
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') setOpenPanel(null)
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [openPanel])
+
   const togglePanel = (panel) => {
     setOpenPanel((current) => (current === panel ? null : panel))
   }
