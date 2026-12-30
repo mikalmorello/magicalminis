@@ -33,7 +33,7 @@ function AboutPage() {
                 {designer.name}
               </h2>
               <p>{designer.about}</p>
-              <Link to={`/designers/${designer.id}`}>See designs by {designer.name}</Link>
+              <Link to={`/products?designer=${designer.id}`}>See designs by {designer.name}</Link>
             </div>
           </div>
         </section>

@@ -21,7 +21,7 @@ function DesignTeamPage() {
                 style={designer.style}
               />
               <p className="design-team__about">{designer.about}</p>
-              <Link className="design-team__link" to={`/designers/${designer.id}`}>
+              <Link className="design-team__link" to={`/products?designer=${designer.id}`}>
                 See designs by {designer.name}
               </Link>
             </li>
