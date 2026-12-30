@@ -1,0 +1,131 @@
+/* Deliberately plain: a starting layout to design on. */
+.product-detail {
+  display: grid;
+  gap: 2rem;
+  max-width: 60rem;
+  margin: 0 auto;
+
+  @media (min-width: 768px) {
+    grid-template-columns: 1.2fr 1fr;
+    align-items: start;
+  }
+
+  &__media {
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    padding: 2rem;
+    border-radius: 16px;
+    background: var(--product-card-image-glow), var(--product-card-bg-light);
+  }
+
+  &__image {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: contain;
+  }
+
+  &__badge {
+    position: absolute;
+    top: -1rem;
+    right: -0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 88px;
+    height: 82px;
+  }
+
+  &__sample {
+    position: absolute;
+    bottom: 0.5rem;
+    font-size: 0.75rem;
+  }
+
+  &__name {
+    font-size: 2.5rem;
+    font-weight: 800;
+    line-height: 1.1;
+    color: var(--pink-dark);
+  }
+
+  &__price {
+    margin: 0.5rem 0 1.25rem;
+    font-size: 2rem;
+    font-weight: 800;
+  }
+
+  &__description {
+    margin-bottom: 1.25rem;
+  }
+
+  &__creator {
+    display: flex;
+    width: fit-content;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+    font-weight: 700;
+
+    img {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+  }
+
+  &__facts {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.5rem 1.5rem;
+    margin-bottom: 1.5rem;
+
+    dt {
+      font-weight: 800;
+    }
+  }
+
+  &__buy {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  &__quantity {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 800;
+
+    input {
+      width: 4rem;
+      padding: 0.5rem;
+      font: inherit;
+      border: 2px solid var(--pink-light);
+      border-radius: 10px;
+    }
+  }
+
+  &__cart {
+    padding: 0.75rem 2rem;
+    font-weight: 800;
+    color: var(--white);
+    background: var(--pink-dark);
+    border: none;
+    border-radius: 999px;
+    opacity: 0.55;
+  }
+
+  &__note {
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+  }
+}
+
+.product-more {
+  margin-top: 4rem;
+}
