@@ -5,7 +5,7 @@ import { SITE_TITLE } from '../../data/site'
 import './page-layout.scss'
 
 /** Header, content and footer for every page other than the home page. */
-function PageLayout({ title, children }) {
+function PageLayout({ title, className = '', children }) {
   useEffect(() => {
     document.title = `${title} · ${SITE_TITLE}`
     return () => {
@@ -14,7 +14,7 @@ function PageLayout({ title, children }) {
   }, [title])
 
   return (
-    <div className="page">
+    <div className={`page ${className}`.trim()}>
       <SiteHeader />
       <main className="page__main">{children}</main>
       <FooterSection />

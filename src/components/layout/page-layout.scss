@@ -5,6 +5,10 @@
   min-height: 100vh;
   background: var(--sand-base);
 
+  &--water {
+    background: var(--wave-fill);
+  }
+
   &__main {
     flex: 1;
     width: 100%;

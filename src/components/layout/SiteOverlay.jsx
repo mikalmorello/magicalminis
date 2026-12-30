@@ -2,8 +2,9 @@ import { Link } from 'react-router-dom'
 import './site-overlay.scss'
 
 const MENU_ITEMS = [
+  { label: 'home', to: '/' },
   { label: 'products', to: '/products' },
-  { label: 'design team', to: '/#team' },
+  { label: 'design team', to: '/designers' },
   { label: 'contact', to: '/contact' },
 ]
 

@@ -1,6 +1,7 @@
 import WaveBackground from '../../components/wave/WaveBackground'
 import { getOctopusInlays } from '../../components/octopus/Octopus'
 import Shark from '../../components/shark/Shark'
+import Ribbon from '../../components/team/Ribbon'
 import TeamCard from '../../components/team/TeamCard'
 import Fish from '../../components/about/Fish'
 import { designers } from '../../data/designers'
@@ -235,7 +236,7 @@ function AboutSection() {
         </div>
 
         <div className="about-section__team" id="team">
-          <div className="about-section__ribbon">Meet the design team</div>
+          <Ribbon className="about-section__ribbon">Meet the design team</Ribbon>
           <div className="about-section__cards">
             {designers.map((member) => (
               <TeamCard

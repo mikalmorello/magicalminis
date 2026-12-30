@@ -23,6 +23,7 @@ export default defineConfig({
         const routes = [
           'contact',
           'products',
+          'designers',
           ...ids('src/data/products.json').map((id) => `products/${id}`),
           ...ids('src/data/designers.json').map((id) => `designers/${id}`),
         ]

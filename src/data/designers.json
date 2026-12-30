@@ -28,7 +28,8 @@
         "right": "6%",
         "size": 28
       }
-    ]
+    ],
+    "about": "More about artsy allie coming soon."
   },
   {
     "id": "jack",
@@ -46,7 +47,8 @@
         "size": 95,
         "rotate": "-50deg"
       }
-    ]
+    ],
+    "about": "More about jumpy jack coming soon."
   },
   {
     "id": "maia",
@@ -88,6 +90,7 @@
         "size": 28,
         "rotate": "-45deg"
       }
-    ]
+    ],
+    "about": "More about magical maia coming soon."
   }
 ]

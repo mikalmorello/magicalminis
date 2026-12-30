@@ -1,19 +1,21 @@
 import { useEffect } from 'react'
-import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
 import Home from './pages/Home'
 import ProductPage from './pages/ProductPage'
 import ProductsPage from './pages/ProductsPage'
+import DesignTeamPage from './pages/DesignTeamPage'
 import DesignerPage from './pages/DesignerPage'
 import ContactPage from './pages/ContactPage'
 import './App.scss'
 
 /* Start each new page at the top; links with a #section scroll there themselves. */
 function ScrollToTop() {
-  const { pathname, hash } = useLocation()
+  // key changes on every click, so "home" also works while already on the home page.
+  const { pathname, hash, key } = useLocation()
 
   useEffect(() => {
     if (!hash) window.scrollTo(0, 0)
-  }, [pathname, hash])
+  }, [pathname, hash, key])
 
   return null
 }
@@ -28,7 +30,7 @@ function App() {
         <Route path="/products/:id" element={<ProductPage />} />
         <Route path="/designers/:id" element={<DesignerPage />} />
         <Route path="/contact" element={<ContactPage />} />
-        <Route path="/designers" element={<Navigate to="/#team" replace />} />
+        <Route path="/designers" element={<DesignTeamPage />} />
       </Routes>
     </BrowserRouter>
   )

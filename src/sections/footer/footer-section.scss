@@ -92,8 +92,9 @@
 
   &__nav {
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
-    gap: 1.5rem;
+    gap: 0.5rem 1.5rem;
     margin: 1rem 0 0.75rem;
     font-family: var(--font-body);
     font-weight: 700;

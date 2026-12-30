@@ -14,7 +14,7 @@ function DesignerPage() {
       <PageLayout title="Designer not found">
         <p className="page__text">Designer not found.</p>
         <p className="page__text">
-          <Link to="/#team">Meet the design team</Link>
+          <Link to="/designers">Meet the design team</Link>
         </p>
       </PageLayout>
     )
@@ -33,7 +33,7 @@ function DesignerPage() {
         />
       </div>
       <h1 className="page__title">Designs by {designer.name}</h1>
-      <p className="page__text">More about {designer.name} coming soon.</p>
+      <p className="page__text">{designer.about}</p>
       <ProductGrid products={products} />
     </PageLayout>
   )
