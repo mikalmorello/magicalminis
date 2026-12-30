@@ -1,34 +1,10 @@
-/* Columns stretch to fill the row, so there is no ragged right edge. Wide
-   cards span two columns, and "dense" lets later cards backfill any gap. */
 .product-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(var(--product-card-width), 100%), 1fr));
-  grid-auto-flow: dense;
-  gap: var(--product-grid-gap);
-  align-items: stretch;
-}
-
-.product-grid--centered {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
+  gap: var(--product-grid-gap);
 
-  /* A third of the content width, so three cards fill a full row. */
-  --column: calc((var(--max-content-width) - 2 * var(--product-grid-gap)) / 3);
-
-  > * {
-    flex: 1 1 var(--product-card-width);
-    max-width: var(--column);
-  }
-
-  > .product-card--wide {
-    flex-basis: var(--product-card-width-wide);
-    max-width: calc(2 * var(--column) + var(--product-grid-gap));
-  }
-
-  @media (max-width: 600px) {
-    > * {
-      flex-basis: 100%;
-    }
+  &__item {
+    display: grid;
   }
 }

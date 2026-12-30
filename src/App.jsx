@@ -23,18 +23,25 @@ function Pages() {
     // The key changes on every click, so "home" also works while on the home page.
     if (location.key === shown.key) return
 
-    const show = () => {
-      flushSync(() => setShown(location))
-      // Links with a #section scroll there themselves.
-      if (!location.hash) window.scrollTo(0, 0)
-    }
-
     const isNewPage = location.pathname !== shown.pathname
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
+    // Links with a #section scroll there themselves, and changing a filter
+    // (only the ?query differs) stays where it is.
+    const staysPut = location.hash || (!isNewPage && location.search !== shown.search)
+    const toTop = () => {
+      if (!staysPut) window.scrollTo(0, 0)
+    }
+
     if (!isNewPage || reduceMotion || !document.startViewTransition) {
-      show()
+      setShown(location)
+      toTop()
       return
+    }
+
+    const show = () => {
+      flushSync(() => setShown(location))
+      toTop()
     }
 
     // A second click skips the running fade, which rejects `ready`.

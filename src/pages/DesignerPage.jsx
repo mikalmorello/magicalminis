@@ -34,7 +34,7 @@ function DesignerPage() {
       </div>
       <h1 className="page__title">Designs by {designer.name}</h1>
       <p className="page__text">{designer.about}</p>
-      <ProductGrid products={products} centered />
+      <ProductGrid products={products} />
     </PageLayout>
   )
 }

@@ -1,0 +1,22 @@
+/* Deliberately plain: a starting layout to design on. */
+.product-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-bottom: 2rem;
+
+  &__choice {
+    padding: 0.4rem 1.1rem;
+    font-weight: 800;
+    text-decoration: none;
+    color: var(--pink-dark);
+    border: 2px solid var(--pink-dark);
+    border-radius: 999px;
+
+    &[aria-current] {
+      color: var(--white);
+      background: var(--pink-dark);
+    }
+  }
+}
