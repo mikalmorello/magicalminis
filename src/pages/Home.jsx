@@ -20,12 +20,15 @@ function Home() {
   return (
     <div className="home">
       <SiteHeader />
-      <div className="home-hero">
-        <HeroSection />
-        <ShippingSection />
-      </div>
-      <AboutSection />
-      <ProductSection />
+      <main>
+        <h1 className="visually-hidden">Magical Minis</h1>
+        <div className="home-hero">
+          <HeroSection />
+          <ShippingSection />
+        </div>
+        <AboutSection />
+        <ProductSection />
+      </main>
       <FooterSection />
     </div>
   )

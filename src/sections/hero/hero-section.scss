@@ -70,7 +70,9 @@
       outline: none;
     }
 
-    &:hover {
+    // The same glow shows which band the keyboard is on.
+    &:hover,
+    &:focus-visible {
       --rainbow-glow-duration: 3s;
       opacity: 1;
 
