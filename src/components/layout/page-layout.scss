@@ -7,6 +7,11 @@
 
   &--water {
     background: var(--wave-fill);
+    color: #064f5c;
+  }
+
+  &--water &__title {
+    color: #076575;
   }
 
   &__main {

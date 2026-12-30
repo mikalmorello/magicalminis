@@ -5,6 +5,7 @@ const MENU_ITEMS = [
   { label: 'home', to: '/' },
   { label: 'products', to: '/products' },
   { label: 'design team', to: '/designers' },
+  { label: 'about', to: '/about' },
   { label: 'contact', to: '/contact' },
 ]
 

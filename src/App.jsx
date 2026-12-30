@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
 import Home from './pages/Home'
 import ProductPage from './pages/ProductPage'
 import ProductsPage from './pages/ProductsPage'
+import AboutPage from './pages/AboutPage'
 import DesignTeamPage from './pages/DesignTeamPage'
 import DesignerPage from './pages/DesignerPage'
 import ContactPage from './pages/ContactPage'
@@ -30,6 +31,7 @@ function App() {
         <Route path="/products/:id" element={<ProductPage />} />
         <Route path="/designers/:id" element={<DesignerPage />} />
         <Route path="/contact" element={<ContactPage />} />
+        <Route path="/about" element={<AboutPage />} />
         <Route path="/designers" element={<DesignTeamPage />} />
       </Routes>
     </BrowserRouter>

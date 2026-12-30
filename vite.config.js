@@ -21,6 +21,7 @@ export default defineConfig({
         // A real file for each page, so shared links answer 200 rather than 404
         const ids = (file) => JSON.parse(readFileSync(file, 'utf8')).map((item) => item.id)
         const routes = [
+          'about',
           'contact',
           'products',
           'designers',

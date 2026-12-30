@@ -13,6 +13,7 @@ function FooterSection() {
         <nav className="site-footer__nav" aria-label="Footer">
           <Link to="/products">all products</Link>
           <Link to="/designers">design team</Link>
+          <Link to="/about">about</Link>
           <Link to="/contact">contact</Link>
         </nav>
         <p className="site-footer__text">© Magical Minis</p>

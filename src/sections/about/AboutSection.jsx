@@ -2,6 +2,8 @@ import WaveBackground from '../../components/wave/WaveBackground'
 import { getOctopusInlays } from '../../components/octopus/Octopus'
 import Shark from '../../components/shark/Shark'
 import Ribbon from '../../components/team/Ribbon'
+import { Link } from 'react-router-dom'
+import { ABOUT_INTRO } from '../../data/about'
 import TeamCard from '../../components/team/TeamCard'
 import Fish from '../../components/about/Fish'
 import { designers } from '../../data/designers'
@@ -227,12 +229,9 @@ function AboutSection() {
       <div className="about-section__inner">
         <div className="about-section__copy">
           <h2 id="about-heading" className="about-section__heading">
-            About Magical Minis
+            <Link to="/about">About Magical Minis</Link>
           </h2>
-          <p className="about-section__text">
-            Welcome to Magical Minis, a whimsical world of tiny treasures designed with
-            love by our creative team.
-          </p>
+          <p className="about-section__text">{ABOUT_INTRO}</p>
         </div>
 
         <div className="about-section__team" id="team">

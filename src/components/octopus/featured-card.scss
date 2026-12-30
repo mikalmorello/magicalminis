@@ -6,6 +6,7 @@
 .featured {
   --u: min(1px, 100vw / 600);
   --line: calc(var(--wave-strip-height) * 130 / 180);
+  --lift: 40; /* design pixels the card rises on hover */
 
   position: absolute;
   left: 50%;
@@ -38,6 +39,32 @@
     color: var(--product-card-title-light);
     text-decoration: none;
     pointer-events: auto;
+    transition: translate 0.3s ease;
+
+    /* Keeps the pointer on the card while it rises, so it does not flicker
+       when hovered near the bottom edge. */
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 100% 0 auto;
+      height: calc(var(--lift) * var(--u));
+    }
+
+    &:hover,
+    &:focus-visible {
+      translate: 0 calc(var(--lift) * -1 * var(--u));
+
+      .featured__price {
+        opacity: 1;
+      }
+
+      /* The name shifts up to make room for the price above the arms. */
+      .featured__title,
+      .featured__squiggle,
+      .featured__price {
+        translate: 0 calc(-14 * var(--u));
+      }
+    }
 
     &:focus-visible {
       outline: 2px solid var(--pink-primary);
@@ -66,6 +93,7 @@
   }
 
   &__title {
+    transition: translate 0.3s ease;
     position: absolute;
     top: calc(36 * var(--u));
     left: calc(38 * var(--u));
@@ -76,11 +104,51 @@
   }
 
   &__squiggle {
+    transition: translate 0.3s ease;
     position: absolute;
     top: calc(124 * var(--u));
     left: calc(36 * var(--u));
     width: calc(60 * var(--u));
     height: auto;
+  }
+
+  &__price {
+    position: absolute;
+    top: calc(134 * var(--u));
+    left: calc(38 * var(--u));
+    display: flex;
+    font-size: calc(34 * var(--u));
+    line-height: 1;
+    color: black;
+    opacity: 0;
+    transition: opacity 0.3s ease, translate 0.3s ease;
+  }
+
+  &__price-cents {
+    font-size: 0.6em;
+    padding-top: 0.1em;
+  }
+
+  /* Touch screens have no hover, so the price is simply shown. */
+  @media (hover: none) {
+    &__price {
+      opacity: 1;
+    }
+
+    &__title,
+    &__squiggle,
+    &__price {
+      translate: 0 calc(-14 * var(--u));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &__card,
+    &__title,
+    &__squiggle,
+    &__price {
+      transition: none;
+    }
   }
 
   &__image {

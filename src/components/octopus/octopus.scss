@@ -94,3 +94,30 @@
   top: calc(var(--wave-headroom) + var(--wave-line-3) + var(--y) * var(--feature-scale));
   width: calc(var(--w) * var(--feature-scale));
 }
+
+/*
+  Hovering the featured card: she lifts it, body and holding arms together, so
+  the card does not cover her face. The distance matches --lift on the card.
+  `translate` leaves the limbs' sway (a transform) running.
+*/
+.octopus--featured.octopus--middle .octopus__piece,
+.octopus--featured.octopus--front .octopus__piece {
+  transition: translate 0.3s ease;
+}
+
+.wave-bg:has(.featured__card:is(:hover, :focus-visible)) {
+  .octopus--featured.octopus--middle .octopus__piece {
+    translate: 0 calc(-40 * var(--feature-scale));
+  }
+
+  /* The front arms rise a little less, so they stay below the price. */
+  .octopus--featured.octopus--front .octopus__piece {
+    translate: 0 calc(-22 * var(--feature-scale));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .octopus--featured .octopus__piece {
+    transition: none;
+  }
+}
