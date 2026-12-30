@@ -2,6 +2,7 @@
 @use './styles/tokens';
 @use './styles/animations';
 @use './styles/cloud';
+@use './styles/transitions';
 
 :root {
   font-family: var(--font-body);

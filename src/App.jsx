@@ -1,4 +1,5 @@
-import { useEffect } from 'react'
+import { useLayoutEffect, useState } from 'react'
+import { flushSync } from 'react-dom'
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
 import Home from './pages/Home'
 import ProductPage from './pages/ProductPage'
@@ -9,31 +10,54 @@ import DesignerPage from './pages/DesignerPage'
 import ContactPage from './pages/ContactPage'
 import './App.scss'
 
-/* Start each new page at the top; links with a #section scroll there themselves. */
-function ScrollToTop() {
-  // key changes on every click, so "home" also works while already on the home page.
-  const { pathname, hash, key } = useLocation()
+/*
+  Shows the page for the address, fading from one page to the next where the
+  browser supports view transitions. The page on screen only changes inside the
+  transition, so the old one is still there to fade out.
+*/
+function Pages() {
+  const location = useLocation()
+  const [shown, setShown] = useState(location)
 
-  useEffect(() => {
-    if (!hash) window.scrollTo(0, 0)
-  }, [pathname, hash, key])
+  useLayoutEffect(() => {
+    // The key changes on every click, so "home" also works while on the home page.
+    if (location.key === shown.key) return
 
-  return null
+    const show = () => {
+      flushSync(() => setShown(location))
+      // Links with a #section scroll there themselves.
+      if (!location.hash) window.scrollTo(0, 0)
+    }
+
+    const isNewPage = location.pathname !== shown.pathname
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+    if (!isNewPage || reduceMotion || !document.startViewTransition) {
+      show()
+      return
+    }
+
+    // A second click skips the running fade, which rejects `ready`.
+    document.startViewTransition(show).ready.catch(() => {})
+  }, [location, shown])
+
+  return (
+    <Routes location={shown}>
+      <Route path="/" element={<Home />} />
+      <Route path="/products" element={<ProductsPage />} />
+      <Route path="/products/:id" element={<ProductPage />} />
+      <Route path="/designers/:id" element={<DesignerPage />} />
+      <Route path="/contact" element={<ContactPage />} />
+      <Route path="/about" element={<AboutPage />} />
+      <Route path="/designers" element={<DesignTeamPage />} />
+    </Routes>
+  )
 }
 
 function App() {
   return (
     <BrowserRouter>
-      <ScrollToTop />
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/products" element={<ProductsPage />} />
-        <Route path="/products/:id" element={<ProductPage />} />
-        <Route path="/designers/:id" element={<DesignerPage />} />
-        <Route path="/contact" element={<ContactPage />} />
-        <Route path="/about" element={<AboutPage />} />
-        <Route path="/designers" element={<DesignTeamPage />} />
-      </Routes>
+      <Pages />
     </BrowserRouter>
   )
 }

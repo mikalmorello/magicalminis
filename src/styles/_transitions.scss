@@ -1,0 +1,34 @@
+/*
+  Page changes, following the animation rules from the stereotype project:
+  opacity only, leaving is quicker than arriving, and the header holds still.
+*/
+:root {
+  --quick: 150ms;
+  --standard: 300ms;
+  --ease: cubic-bezier(0, 0, 0.2, 1);
+  --exit: cubic-bezier(0.4, 0, 1, 1);
+}
+
+.site-header {
+  view-transition-name: site-header;
+}
+
+::view-transition-old(root) {
+  animation: page-out var(--quick) var(--exit) both;
+}
+
+::view-transition-new(root) {
+  animation: page-in var(--standard) 100ms var(--ease) both;
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+  }
+}
