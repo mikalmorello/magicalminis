@@ -1,0 +1,56 @@
+/* Deliberately plain: a starting layout to design on. One band per designer,
+   in their card color. */
+.about-page {
+  &__intro {
+    padding: 0 var(--section-padding) 2rem;
+  }
+
+  &__band {
+    padding: 3rem var(--section-padding);
+    background: var(--band);
+    color: #24191d;
+  }
+
+  &__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 2.5rem;
+    max-width: var(--max-content-width);
+    margin: 0 auto;
+  }
+
+  /* Every other band puts the card on the right. */
+  &__band:nth-of-type(even) &__inner {
+    flex-direction: row-reverse;
+  }
+
+  /* The name sits beside the card here, so the card shows just the photo. */
+  .team-card {
+    padding-bottom: clamp(0.85rem, 1.6vw, 1.1rem);
+
+    &__name {
+      display: none;
+    }
+  }
+
+  &__story {
+    flex: 1 1 16rem;
+    max-width: 30rem;
+    text-align: center;
+    font-weight: 700;
+
+    a {
+      display: inline-block;
+      margin-top: 1rem;
+    }
+  }
+
+  &__name {
+    margin-bottom: 0.75rem;
+    font-family: var(--font-burger);
+    font-size: 2.25rem;
+    line-height: 1.1;
+  }
+}
