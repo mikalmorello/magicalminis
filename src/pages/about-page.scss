@@ -26,9 +26,21 @@
     flex-direction: row-reverse;
   }
 
-  /* The name sits beside the card here, so the card shows just the photo. */
+  /* The band is the backdrop, so only the round photo and its decorations
+     show: no card around them, and the name sits beside it. */
   .team-card {
-    padding-bottom: clamp(0.85rem, 1.6vw, 1.1rem);
+    padding: 0;
+    background: none;
+    box-shadow: none;
+    border-radius: 50%;
+
+    &:hover {
+      box-shadow: none;
+    }
+
+    &:focus-visible {
+      outline-color: currentColor;
+    }
 
     &__name {
       display: none;
