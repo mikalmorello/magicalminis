@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import SiteOverlay from './SiteOverlay'
+import { BETA } from '../../data/site'
 import './SiteHeader.scss'
 
 function SiteHeader() {
@@ -69,6 +70,7 @@ function SiteHeader() {
           <Link to="/" className="site-header__logo">
             <span className="site-header__logo-magical">Magical</span>
             <span className="site-header__logo-minis">Minis</span>
+            {BETA && <span className="site-header__beta">beta</span>}
           </Link>
 
           <button

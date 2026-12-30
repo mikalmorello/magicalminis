@@ -50,7 +50,7 @@ function ContactForm() {
       </button>
 
       <p className="contact-form__status" role="status">
-        {!isOn && 'Our contact form opens soon.'}
+        {!isOn && 'This form is a preview while we are in beta. Messages are not sent yet.'}
         {status === 'sent' && 'Thank you! Your message is on its way.'}
         {status === 'failed' && 'Your message did not send. Please try again.'}
       </p>

@@ -103,6 +103,20 @@
     font-style: italic;
   }
 
+  &__beta {
+    display: inline-block;
+    margin-top: 0.25rem;
+    padding: 0.15rem 0.5rem;
+    font-family: var(--font-body);
+    font-size: 0.65rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--white);
+    background: var(--pink-dark);
+    border-radius: 999px;
+  }
+
   &__menu-btn {
     grid-column: 1;
     justify-self: start;

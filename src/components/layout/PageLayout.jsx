@@ -1,14 +1,15 @@
 import { useEffect } from 'react'
 import SiteHeader from './SiteHeader'
 import FooterSection from '../../sections/footer/FooterSection'
+import { SITE_TITLE } from '../../data/site'
 import './page-layout.scss'
 
 /** Header, content and footer for every page other than the home page. */
 function PageLayout({ title, children }) {
   useEffect(() => {
-    document.title = `${title} · Magical Minis`
+    document.title = `${title} · ${SITE_TITLE}`
     return () => {
-      document.title = 'Magical Minis'
+      document.title = SITE_TITLE
     }
   }, [title])
 
