@@ -92,6 +92,7 @@
   },
   {
     "id": "baby-bow-book",
+    "featured": true,
     "name": "baby bow book",
     "price": 3.99,
     "variant": "medium",

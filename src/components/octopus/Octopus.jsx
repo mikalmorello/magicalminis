@@ -1,3 +1,4 @@
+import { Fragment } from 'react'
 import body from '../../assets/octopus/octopus.svg'
 import backLeft from '../../assets/octopus/octopus-back-left.svg'
 import backRight from '../../assets/octopus/octopus-back-right.svg'
@@ -5,6 +6,7 @@ import sideLeft from '../../assets/octopus/octopus-left.svg'
 import sideRight from '../../assets/octopus/octopus-right.svg'
 import frontLeft from '../../assets/octopus/octopus-front-left.svg'
 import frontRight from '../../assets/octopus/octopus-front-right.svg'
+import FeaturedCard from './FeaturedCard'
 import './octopus.scss'
 
 /*
@@ -44,10 +46,34 @@ const PIECES = {
   ],
 }
 
-function OctopusLayer({ depth }) {
+/*
+  The pose used while a product is featured: the octopus holds its card.
+  Measured from the design at 1440px: `x` from the center line, `y` from
+  wave line 3, and `w`, all in design pixels, scaled by --feature-scale.
+*/
+const FEATURE_PIECES = {
+  back: [
+    { id: 'back-left', src: backLeft, x: -225, y: -214, w: 169 },
+    { id: 'back-right', src: backRight, x: 63, y: -214, w: 168 },
+  ],
+  middle: [
+    { id: 'side-left', src: sideLeft, x: -276, y: -174, w: 220 },
+    { id: 'side-right', src: sideRight, x: 62, y: -174, w: 220 },
+    { id: 'body', src: body, x: -130, y: -375, w: 266 },
+  ],
+  front: [
+    { id: 'front-left', src: frontLeft, x: -218, y: -69, w: 148 },
+    { id: 'front-right', src: frontRight, x: 77, y: -69, w: 148 },
+  ],
+}
+
+function OctopusLayer({ depth, featured }) {
   return (
-    <div className={`octopus octopus--${depth}`} aria-hidden="true">
-      {PIECES[depth].map((piece) => (
+    <div
+      className={`octopus octopus--${depth}${featured ? ' octopus--featured' : ''}`}
+      aria-hidden="true"
+    >
+      {(featured ? FEATURE_PIECES : PIECES)[depth].map((piece) => (
         <img
           key={piece.id}
           className={`octopus__piece octopus__piece--${piece.id}`}
@@ -59,7 +85,7 @@ function OctopusLayer({ depth }) {
             '--y': piece.y,
             '--dy': `${piece.dy ?? 0}px`,
             '--w': piece.w,
-            '--wave-line': `var(--wave-line-${piece.wave})`,
+            '--wave-line': `var(--wave-line-${piece.wave ?? 3})`,
           }}
         />
       ))}
@@ -67,9 +93,18 @@ function OctopusLayer({ depth }) {
   )
 }
 
-/** Inlays for WaveBackground: one per gap, from behind wave 1 to behind wave 3. */
-export const octopusInlays = [
-  <OctopusLayer key="back" depth="back" />,
-  <OctopusLayer key="middle" depth="middle" />,
-  <OctopusLayer key="front" depth="front" />,
-]
+/**
+ * Inlays for WaveBackground: one per gap, from behind wave 1 to behind wave 3.
+ * With a featured product, its card sits under the front arms and wave 3.
+ */
+export function getOctopusInlays(product) {
+  const featured = Boolean(product)
+  return [
+    <OctopusLayer key="back" depth="back" featured={featured} />,
+    <OctopusLayer key="middle" depth="middle" featured={featured} />,
+    <Fragment key="front">
+      {product && <FeaturedCard {...product} />}
+      <OctopusLayer depth="front" featured={featured} />
+    </Fragment>,
+  ]
+}

@@ -79,3 +79,18 @@
 .octopus__piece--front-right {
   --sway-dir: -1;
 }
+
+/* One design pixel of the featured pose; shrinks on narrow screens. */
+.octopus--featured {
+  --feature-scale: min(1px, 100vw / 600);
+
+  /* The longer arms reach past the strip; stop just short of its edge so
+     they do not show as a faint line under the water. */
+  bottom: 3px;
+}
+
+.octopus--featured .octopus__piece {
+  left: calc(50% + var(--x) * var(--feature-scale));
+  top: calc(var(--wave-headroom) + var(--wave-line-3) + var(--y) * var(--feature-scale));
+  width: calc(var(--w) * var(--feature-scale));
+}

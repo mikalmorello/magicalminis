@@ -59,7 +59,7 @@ function WaveLayer({ index, path }) {
 */
 function WaveBackground({ inlays = [] }) {
   return (
-    <div className="wave-bg" aria-hidden="true">
+    <div className="wave-bg">
       {WAVE_PATHS.map((path, i) => (
         <Fragment key={i}>
           {inlays[i] && (

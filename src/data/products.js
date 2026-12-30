@@ -37,6 +37,11 @@ export function getProducts() {
   }))
 }
 
+/** The one product shown with the octopus at the top (the first marked). */
+export function getFeaturedProduct() {
+  return getProducts().find((product) => product.featured)
+}
+
 export function getProductById(id) {
   return getProducts().find((product) => product.id === id)
 }

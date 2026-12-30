@@ -1,11 +1,12 @@
 import WaveBackground from '../../components/wave/WaveBackground'
-import { octopusInlays } from '../../components/octopus/Octopus'
+import { getOctopusInlays } from '../../components/octopus/Octopus'
 import Shark from '../../components/shark/Shark'
 import TeamCard from '../../components/team/TeamCard'
 import Fish from '../../components/about/Fish'
 import alliePhoto from '../../assets/team/allie.png'
 import jackPhoto from '../../assets/team/jack.png'
 import maiaPhoto from '../../assets/team/maia.png'
+import { getFeaturedProduct } from '../../data/products'
 import './about-section.scss'
 
 /*
@@ -62,6 +63,8 @@ const TEAM = [
 ]
 
 /* The shark swims in wave 1's slot, behind the octopus's back arms. */
+const octopusInlays = getOctopusInlays(getFeaturedProduct())
+
 const waveInlays = [
   <>
     <Shark />
