@@ -1,4 +1,4 @@
-import ProductCard from '../../components/product/ProductCard'
+import ProductGrid from '../../components/product/ProductGrid'
 import { getProducts } from '../../data/products'
 import './product-section.scss'
 
@@ -10,11 +10,7 @@ function ProductSection() {
       <div className="product-section__sand" aria-hidden="true" />
       <div className="product-section__layout">
         <div className="product-section__products">
-          <div className="product-section__grid">
-            {products.map((product) => (
-              <ProductCard key={product.id} {...product} />
-            ))}
-          </div>
+          <ProductGrid products={products} />
         </div>
       </div>
     </section>

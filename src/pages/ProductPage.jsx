@@ -1,4 +1,5 @@
 import { Link, useParams } from 'react-router-dom'
+import PageLayout from '../components/layout/PageLayout'
 import { getProductById } from '../data/products'
 
 function ProductPage() {
@@ -7,19 +8,23 @@ function ProductPage() {
 
   if (!product) {
     return (
-      <main className="product-page">
-        <p>Product not found.</p>
-        <Link to="/#products">Back to shop</Link>
-      </main>
+      <PageLayout title="Product not found">
+        <p className="page__text">Product not found.</p>
+        <p className="page__text">
+          <Link to="/products">See all products</Link>
+        </p>
+      </PageLayout>
     )
   }
 
   return (
-    <main className="product-page">
-      <Link to="/#products">Back to shop</Link>
-      <h1>{product.name}</h1>
-      <p>Product page coming soon.</p>
-    </main>
+    <PageLayout title={product.name}>
+      <h1 className="page__title">{product.name}</h1>
+      <p className="page__text">Product page coming soon.</p>
+      <p className="page__text">
+        <Link to="/products">See all products</Link>
+      </p>
+    </PageLayout>
   )
 }
 

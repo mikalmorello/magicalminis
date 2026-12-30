@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import Star from './Star'
 import Heart from './Heart'
 import Halo from './Halo'
@@ -50,15 +51,18 @@ function Decoration({
   )
 }
 
-function TeamCard({ name, photo, decorations = [], style }) {
+function TeamCard({ to, name, photo, decorations = [], style }) {
   const photoStyle = photo ? { backgroundImage: `url(${photo})` } : undefined
 
+  // A card with nowhere to go (on the designer's own page) is just a picture.
+  const Root = to ? Link : 'div'
+
   return (
-    <button
-      type="button"
+    <Root
+      to={to}
       className="team-card"
       style={style}
-      aria-label={name}
+      aria-label={to ? name : undefined}
     >
       <div className="team-card__media">
         <div
@@ -75,7 +79,7 @@ function TeamCard({ name, photo, decorations = [], style }) {
         )}
       </div>
       <span className="team-card__name">{name}</span>
-    </button>
+    </Root>
   )
 }
 
