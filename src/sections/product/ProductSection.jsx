@@ -6,7 +6,7 @@ const products = getProducts()
 
 function ProductSection() {
   return (
-    <section className="product-section" id="products" aria-labelledby="products-heading">
+    <section className="product-section" id="products" aria-label="Latest designs">
       <div className="product-section__sand" aria-hidden="true" />
       <div className="product-section__layout">
         <div className="product-section__products">
@@ -16,16 +16,6 @@ function ProductSection() {
             ))}
           </div>
         </div>
-        <aside className="product-section__sidebar" aria-label="Product filters">
-          <div className="product-section__heart">
-            <h2 id="products-heading" className="product-section__title">
-              LATEST DESIGNS
-            </h2>
-          </div>
-          <button type="button" className="product-section__filters">
-            filters
-          </button>
-        </aside>
       </div>
     </section>
   )
