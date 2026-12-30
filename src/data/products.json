@@ -92,7 +92,6 @@
   },
   {
     "id": "baby-bow-book",
-    "featured": true,
     "name": "baby bow book",
     "price": 3.99,
     "variant": "medium",
@@ -106,6 +105,7 @@
   },
   {
     "id": "lil-winter-hats",
+    "featured": true,
     "name": "lil winter hats",
     "price": 5.99,
     "variant": "light",

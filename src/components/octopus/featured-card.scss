@@ -32,7 +32,7 @@
     height: calc(196 * var(--u));
     border-radius: calc(16 * var(--u));
     background:
-      radial-gradient(ellipse calc(64 * var(--u)) calc(76 * var(--u)) at 65% 50%, rgb(255 255 255 / 0.85), rgb(255 255 255 / 0.35) 62%, rgb(255 255 255 / 0)) no-repeat,
+      radial-gradient(ellipse calc(64 * var(--u)) calc(76 * var(--u)) at 73% 50%, rgb(255 255 255 / 0.85), rgb(255 255 255 / 0.35) 62%, rgb(255 255 255 / 0)) no-repeat,
       var(--product-card-bg-light);
     box-shadow: 0 calc(2 * var(--u)) calc(10 * var(--u)) rgb(0 0 0 / 0.32);
     color: var(--product-card-title-light);
@@ -45,10 +45,30 @@
     }
   }
 
+  /* Same bleed over the corner as the badge on the product cards. */
+  &__badge {
+    position: absolute;
+    top: calc(-20 * var(--u));
+    right: calc(-20 * var(--u));
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: calc(88 * var(--u));
+    height: calc(82 * var(--u));
+    text-transform: lowercase;
+    pointer-events: none;
+
+    .product-card__badge-label {
+      font-size: calc(22 * var(--u));
+      padding-top: calc(8 * var(--u));
+    }
+  }
+
   &__title {
     position: absolute;
     top: calc(36 * var(--u));
-    left: calc(49 * var(--u));
+    left: calc(38 * var(--u));
     width: calc(80 * var(--u));
     font-size: calc(28 * var(--u));
     line-height: 1.02;
@@ -58,7 +78,7 @@
   &__squiggle {
     position: absolute;
     top: calc(124 * var(--u));
-    left: calc(47 * var(--u));
+    left: calc(36 * var(--u));
     width: calc(60 * var(--u));
     height: auto;
   }
@@ -66,8 +86,8 @@
   &__image {
     position: absolute;
     top: calc(15 * var(--u));
-    left: calc(111 * var(--u));
-    width: calc(148 * var(--u));
+    left: calc(138 * var(--u));
+    width: calc(140 * var(--u));
     height: calc(153 * var(--u));
     object-fit: contain;
   }
