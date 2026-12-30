@@ -8,7 +8,7 @@ function ProductsPage() {
   return (
     <PageLayout title="All products">
       <h1 className="page__title">All products</h1>
-      <ProductGrid products={products} />
+      <ProductGrid products={products} centered />
     </PageLayout>
   )
 }

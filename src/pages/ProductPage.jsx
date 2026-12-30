@@ -94,7 +94,7 @@ function MoreMinis({ product }) {
       <h2 id="more-minis" className="page__title">
         You might also like
       </h2>
-      <ProductGrid products={others} />
+      <ProductGrid products={others} centered />
     </section>
   )
 }
