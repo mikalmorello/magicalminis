@@ -1,0 +1,7 @@
+schema: spec-driven
+
+context: |
+  Magical Minis: the shop site at magicalminishop.com, in beta and not yet selling.
+  React and Vite, deployed to GitHub Pages.
+  Follow the shared standards in mikalmorello/standards.
+  Design, illustration and writing are made by people. Never change the owner's name or branding without approval.
