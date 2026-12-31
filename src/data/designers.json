@@ -4,7 +4,7 @@
     "name": "artsy allie",
     "style": {
       "--team-card-bg": "#f7d5ef",
-      "--team-card-name-color": "#b289bd"
+      "--team-card-name-color": "#9f6cad"
     },
     "decorations": [
       {
@@ -35,8 +35,8 @@
     "id": "jack",
     "name": "jumpy jack",
     "style": {
-      "--team-card-bg": "#f28197",
-      "--team-card-name-color": "#f7d5ef"
+      "--team-card-bg": "#ef6882",
+      "--team-card-name-color": "#ffffff"
     },
     "decorations": [
       {
@@ -55,7 +55,7 @@
     "name": "magical maia",
     "style": {
       "--team-card-bg": "#f9c2cd",
-      "--team-card-name-color": "#f28197"
+      "--team-card-name-color": "#bb3767"
     },
     "decorations": [
       {

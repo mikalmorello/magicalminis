@@ -22,7 +22,7 @@ const TEAM = [
     photo: alliePhoto,
     style: {
       '--team-card-bg': '#f7d5ef',
-      '--team-card-name-color': '#b289bd',
+      '--team-card-name-color': '#9f6cad',
     },
     decorations: [
       { shape: 'star', color: '#f7d5ef', top: '32%', right: '7%', size: 28 },
@@ -35,8 +35,8 @@ const TEAM = [
     name: 'jumpy jack',
     photo: jackPhoto,
     style: {
-      '--team-card-bg': '#f28197',
-      '--team-card-name-color': '#f7d5ef',
+      '--team-card-bg': '#ef6882',
+      '--team-card-name-color': '#ffffff',
     },
     decorations: [
       { shape: 'halo', color: '#f9c2cd', top: '2%', left: '-4%', size: 95, rotate: '-50deg' },
@@ -48,7 +48,7 @@ const TEAM = [
     photo: maiaPhoto,
     style: {
       '--team-card-bg': '#f9c2cd',
-      '--team-card-name-color': '#f28197',
+      '--team-card-name-color': '#bb3767',
     },
     decorations: [
       { shape: 'heart', color: '#9e005d', top: '52%', right: '2%', size: 26, rotate: '-5deg' },
