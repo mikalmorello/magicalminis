@@ -4,7 +4,7 @@ import PageLayout from '../components/layout/PageLayout'
 import NewBadge from '../components/product/NewBadge'
 import ProductGrid from '../components/product/ProductGrid'
 import { getDesignerById } from '../data/designers'
-import { getProductById, getProducts, MAX_VIEWS } from '../data/products'
+import { getProductById, getProducts } from '../data/products'
 import './product-page.scss'
 
 const AVAILABILITY = {
@@ -27,9 +27,11 @@ const FACTS = [
 function ProductDetails({ product }) {
   const [viewIndex, setViewIndex] = useState(0)
   const [failed, setFailed] = useState([])
-  const view = product.views[viewIndex]
+  // The first picture always shows; an extra view only if its image loads.
+  const views = product.views.filter((each, index) => index === 0 || !failed.includes(each.src))
+  const view = views[viewIndex] ?? views[0]
   const imageFailed = failed.includes(view.src)
-  const emptySlots = MAX_VIEWS - product.views.length
+  const markFailed = (src) => setFailed((all) => (all.includes(src) ? all : [...all, src]))
   const designer = getDesignerById(product.designer)
 
   return (
@@ -41,31 +43,32 @@ function ProductDetails({ product }) {
             className="product-detail__image"
             src={imageFailed ? product.fallbackImage : view.src}
             alt={imageFailed ? '' : view.alt}
-            onError={() => view.src !== product.fallbackImage && setFailed((all) => [...all, view.src])}
+            onError={() => view.src !== product.fallbackImage && markFailed(view.src)}
           />
           {imageFailed && <span className="product-detail__sample">sample image</span>}
         </div>
 
-        <ul className="product-detail__views">
-          {product.views.map((each, index) => (
-            <li key={each.src}>
-              <button
-                type="button"
-                className="product-detail__view"
-                aria-label={`Show view ${index + 1}: ${each.alt}`}
-                aria-pressed={index === viewIndex}
-                onClick={() => setViewIndex(index)}
-              >
-                <img src={failed.includes(each.src) ? product.fallbackImage : each.src} alt="" />
-              </button>
-            </li>
-          ))}
-          {Array.from({ length: emptySlots }, (_, index) => (
-            <li key={index} className="product-detail__view product-detail__view--empty">
-              more views soon
-            </li>
-          ))}
-        </ul>
+        {views.length > 1 && (
+          <ul className="product-detail__views">
+            {views.map((each, index) => (
+              <li key={each.src}>
+                <button
+                  type="button"
+                  className="product-detail__view"
+                  aria-label={`Show view ${index + 1}: ${each.alt}`}
+                  aria-pressed={each === view}
+                  onClick={() => setViewIndex(index)}
+                >
+                  <img
+                    src={failed.includes(each.src) ? product.fallbackImage : each.src}
+                    alt=""
+                    onError={() => each.src !== product.fallbackImage && markFailed(each.src)}
+                  />
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
 
       <div className="product-detail__info">

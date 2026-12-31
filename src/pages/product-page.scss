@@ -47,16 +47,6 @@
       height: 100%;
       object-fit: contain;
     }
-
-    &--empty {
-      display: grid;
-      place-items: center;
-      font-size: 0.8rem;
-      text-align: center;
-      background: none;
-      border: 2px dashed var(--pink-light);
-      cursor: default;
-    }
   }
 
   &__image {
