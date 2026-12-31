@@ -113,7 +113,8 @@
     text-transform: uppercase;
     letter-spacing: 0.08em;
     color: var(--white);
-    background: var(--pink-dark);
+    // Deeper than --pink-dark so the small letters stay readable.
+    background: #b43562;
     border-radius: 999px;
   }
 
