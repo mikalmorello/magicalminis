@@ -2,19 +2,19 @@
 
 ## Purpose
 
-The contact form, which is a preview that sends nothing during beta.
+The contact form, which sends visitors' messages to the owner.
 
 ## Requirements
 
-### Requirement: Form off until configured
-The form SHALL send nothing until a form ID is set in `src/data/contact.js`.
+### Requirement: Shared form
+The contact page SHALL use the form shared by all the owner's sites (`public/contact-form.js`, kept the same on every site), which asks for a name, email and message and sends them through Formspree.
 
-#### Scenario: No form ID
-- **WHEN** a visitor opens the contact page and no ID is set
-- **THEN** the send button is disabled and the page says messages are not sent yet
+#### Scenario: Required field empty
+- **WHEN** a visitor sends the form with a required field empty
+- **THEN** the browser asks for it and nothing is sent
 
 ### Requirement: Result of sending
-With a form ID set, the form SHALL tell the visitor whether the message was sent.
+The form SHALL tell the visitor whether the message was sent.
 
 #### Scenario: Sent
 - **WHEN** the form service accepts the message

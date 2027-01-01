@@ -50,3 +50,12 @@ button {
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+contact-form {
+  margin: 0 auto;
+  --contact-accent: var(--pink-dark);
+  --contact-on-accent: var(--white);
+  --contact-field: var(--white);
+  --contact-line: var(--pink-light);
+  --contact-radius: 10px;
+}
