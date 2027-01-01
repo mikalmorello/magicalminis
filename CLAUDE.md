@@ -9,6 +9,10 @@ the reason and tell the owner.
 - Before a pull request is merged or closed, write its decisions and context into `openspec/` (small fixes:
   `STATUS.md`, created if missing) and open issues for what is left. The session archives when the pull request closes.
 
+## Differences from the standards
+- `.github/workflows/upload-images.yml` is an extra workflow: it uploads product pictures from `uploads/` to
+  Cloudinary with the `CLOUDINARY_URL` secret, so the key is never kept on a computer.
+
 ## Tasks and files
 - Keep `TASKS.md` current: prioritized by phase, ticked when done.
 - `design/` is not in git. Check for it before deleting, moving or re-cloning anything, and keep it.

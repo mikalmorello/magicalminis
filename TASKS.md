@@ -5,7 +5,7 @@ Priority order within each phase (top first). Tick when done and move to Done wi
 Line format: `- [ ] **Who**: task (#n, notes)`. Who is **You**, **Claude** or **Together**. `#n` is the number in Repo manager.
 
 ## Phase 1
-- [ ] **You**: Add `CLOUDINARY_URL` to `.env.local` so the other two pencil photos can be uploaded (see `STATUS.md`)
+- [ ] **You**: Add the `CLOUDINARY_URL` GitHub secret so the other two pencil photos can be uploaded (see `STATUS.md`)
 - [ ] **You**: Give the price for mini magical pencils ($3.99 is a stand-in)
 - [ ] **Claude**: Match the deployment setup to the other projects (#27)
 - [ ] **Claude**: Plan the Vite major upgrade (#66, issue #1)

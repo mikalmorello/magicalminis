@@ -1,0 +1,24 @@
+# This project only: sends product cutouts in uploads/ to Cloudinary, using the CLOUDINARY_URL secret.
+name: Upload product images
+
+on:
+  push:
+    branches: [main]
+    paths: ['uploads/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  upload:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - run: node .claude/skills/add-product/upload.mjs --all
+        env:
+          CLOUDINARY_URL: ${{ secrets.CLOUDINARY_URL }}
