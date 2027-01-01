@@ -8,6 +8,6 @@ Updated 2027-01-01. Open work is in `TASKS.md`.
 
 ## 2027-01-01: mini magical pencils
 - Added as a real listing by allie and maia. Ordering is still off (beta).
-- Price $3.99 is a stand-in until the owner gives one.
+- Price stays $3.99 for now (owner, 2027-01-01).
 - All three pictures are on Cloudinary, sent by the "Upload product images" workflow.
 - `design/images/` has not been synced to Drive yet.
