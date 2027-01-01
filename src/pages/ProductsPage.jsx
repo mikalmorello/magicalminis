@@ -20,7 +20,7 @@ function ProductsPage() {
   // The choice lives in the address, so a filtered list can be linked.
   const [params] = useSearchParams()
   const designer = getDesignerById(params.get('designer'))
-  const shown = designer ? products.filter((product) => product.designer === designer.id) : products
+  const shown = designer ? products.filter((product) => product.designerIds.includes(designer.id)) : products
 
   return (
     <PageLayout title="All products">

@@ -46,6 +46,8 @@ export function getProducts() {
 
     return {
       ...product,
+      // "designer" is one id, or a list of ids for a collab.
+      designerIds: [product.designer ?? []].flat(),
       image,
       views: productViews(product, image),
       // Shown, and labeled as a sample, if the hosted image fails to load.

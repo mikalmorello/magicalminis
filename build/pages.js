@@ -44,11 +44,13 @@ function listPages(env) {
     { route: 'designers', title: 'Design team', description: `The Magical Minis design team: ${names}.` },
     { route: 'contact', title: 'Contact', description: 'Questions about Magical Minis? Get in touch.' },
     ...products.map((product) => {
-      const designer = designers.find((d) => d.id === product.designer)
+      const ids = [product.designer ?? []].flat()
+      const designer = designers.find((d) => d.id === ids[0])
+      const by = ids.length > 1 ? 'a collab mini' : `a mini${designer ? ` by ${designer.name}` : ''}`
       return {
         route: `products/${product.id}`,
         title: product.name,
-        description: `${product.name}, a mini${designer ? ` by ${designer.name}` : ''} from Magical Minis.`,
+        description: `${product.name}, ${by} from Magical Minis.`,
         image: productImage(product),
       }
     }),

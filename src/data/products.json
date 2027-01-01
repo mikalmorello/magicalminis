@@ -116,5 +116,18 @@
     "availability": "available",
     "addedAt": "2026-12-21",
     "imageKey": "products/lil-winter-hats/front"
+  },
+  {
+    "id": "mini-magical-pencils",
+    "name": "mini magical pencils",
+    "price": 3.99,
+    "variant": "light",
+    "alignment": "left",
+    "size": "default",
+    "designer": ["allie", "maia"],
+    "tags": ["art", "pencils"],
+    "availability": "available",
+    "addedAt": "2027-01-01",
+    "image": "mini-magical-pencils.png"
   }
 ]

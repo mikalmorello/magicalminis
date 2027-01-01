@@ -20,7 +20,7 @@ function DesignerPage() {
     )
   }
 
-  const products = getProducts().filter((product) => product.designer === designer.id)
+  const products = getProducts().filter((product) => product.designerIds.includes(designer.id))
 
   return (
     <PageLayout title={designer.name}>

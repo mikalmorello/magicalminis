@@ -32,7 +32,8 @@ function ProductDetails({ product }) {
   const view = views[viewIndex] ?? views[0]
   const imageFailed = failed.includes(view.src)
   const markFailed = (src) => setFailed((all) => (all.includes(src) ? all : [...all, src]))
-  const designer = getDesignerById(product.designer)
+  const makers = product.designerIds.map(getDesignerById).filter(Boolean)
+  const collab = makers.length > 1
 
   return (
     <article className="product-detail">
@@ -78,10 +79,17 @@ function ProductDetails({ product }) {
           {product.description ?? 'A short description of this mini will go here.'}
         </p>
 
-        {designer && (
-          <Link className="product-detail__creator" to={`/designers/${designer.id}`}>
-            <img src={designer.photo} alt="" />
-            Made by {designer.name}
+        {makers.length > 0 && (
+          <Link
+            className="product-detail__creator"
+            to={collab ? '/designers' : `/designers/${makers[0].id}`}
+          >
+            <span className="product-detail__creator-photos">
+              {makers.map((maker) => (
+                <img key={maker.id} src={maker.photo} alt={collab ? maker.name : ''} />
+              ))}
+            </span>
+            Made by {collab ? 'a collab or artists' : makers[0].name}
           </Link>
         )}
 
@@ -112,11 +120,12 @@ function ProductDetails({ product }) {
   )
 }
 
-/* Other products, this designer's first. */
+/* Other products, ones sharing a designer first. */
 function MoreMinis({ product }) {
+  const shares = (other) => other.designerIds.some((id) => product.designerIds.includes(id))
   const others = getProducts()
     .filter((other) => other.id !== product.id)
-    .sort((a, b) => (b.designer === product.designer) - (a.designer === product.designer))
+    .sort((a, b) => shares(b) - shares(a))
     .slice(0, 3)
 
   return (

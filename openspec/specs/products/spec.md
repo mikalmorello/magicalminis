@@ -30,6 +30,12 @@ The three most recently added products SHALL carry a "new" badge.
 ### Requirement: Product page
 A product's page SHALL show its name, price, description, designer, availability and facts, up to three pictures, and up to three other minis with the same designer's first.
 
+A product MAY list more than one designer. It is then credited "Made by a collab or artists" with the designers' pictures overlapped, and counts as a product of each of them.
+
+#### Scenario: Collab
+- **WHEN** a visitor opens a product made by two designers
+- **THEN** it reads "Made by a collab or artists" and links to the design team
+
 #### Scenario: Missing fact
 - **WHEN** a product has no value for a fact
 - **THEN** that fact reads "To be added"
