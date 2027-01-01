@@ -15,9 +15,6 @@ Line format: `- [ ] **Who**: task (#n, notes)`. Who is **You**, **Claude** or **
 ## Standards check
 Last checked: 2027-01-01 against `CHECKLIST.md` in standards (files and workflows only).
 
-| Difference | Suggestion |
-|---|---|
-| No README.md | Update |
-| No STATUS.md | Update |
+No differences found in files and workflows.
 
 ## Done
