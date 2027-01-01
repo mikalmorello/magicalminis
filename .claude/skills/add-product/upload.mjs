@@ -6,7 +6,7 @@
     node .claude/skills/add-product/upload.mjs --all
 */
 import { createHash } from 'crypto'
-import { readdirSync, readFileSync } from 'fs'
+import { existsSync, readdirSync, readFileSync } from 'fs'
 import { join } from 'path'
 
 // Accepts the bare value or the whole "CLOUDINARY_URL=..." line from the console.
@@ -17,7 +17,9 @@ if (!address?.startsWith('cloudinary://')) {
 }
 const { username: key, password: secret, hostname: cloud } = new URL(address)
 
-const files = readdirSync('uploads', { recursive: true }).filter((file) => /\.(png|jpe?g|webp)$/i.test(file))
+// No uploads folder just means nothing is waiting.
+const found = existsSync('uploads') ? readdirSync('uploads', { recursive: true }) : []
+const files = found.filter((file) => /\.(png|jpe?g|webp)$/i.test(file))
 
 for (const file of files) {
   const params = { public_id: file.replace(/\.\w+$/, ''), timestamp: Math.floor(Date.now() / 1000) }

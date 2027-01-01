@@ -128,6 +128,11 @@
     "tags": ["art", "pencils"],
     "availability": "available",
     "addedAt": "2027-01-01",
-    "image": "mini-magical-pencils.png"
+    "image": "mini-magical-pencils.png",
+    "imageKey": "products/mini-magical-pencils/front",
+    "images": [
+      { "id": "products/mini-magical-pencils/box", "alt": "Mini magical pencils box on its own" },
+      { "id": "products/mini-magical-pencils/spread", "alt": "Mini magical pencils spread out beside their box" }
+    ]
   }
 ]
